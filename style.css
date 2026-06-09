@@ -7,21 +7,21 @@
   --bg-card-hover: rgba(30, 41, 59, 0.6);
   --border-color: rgba(255, 255, 255, 0.08);
   --border-color-hover: rgba(56, 189, 248, 0.4);
-  
+
   --accent-cyan: #38bdf8;
   --accent-purple: #a855f7;
   --accent-pink: #ec4899;
-  
+
   --text-primary: #f3f4f6;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
-  
+
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
-  
+
   --transition-smooth: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   --transition-snappy: 0.2s ease;
-  
+
   --glow-shadow: 0 0 25px rgba(56, 189, 248, 0.12);
   --glow-shadow-purple: 0 0 25px rgba(168, 85, 247, 0.12);
 }
@@ -40,7 +40,7 @@ html {
 
 body {
   background-color: var(--bg-dark);
-  background-image: 
+  background-image:
     radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 45%);
   background-attachment: fixed;
@@ -98,6 +98,7 @@ header.scrolled {
   text-decoration: none;
   background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.5px;
 }
@@ -191,6 +192,7 @@ section {
   letter-spacing: -1px;
   background: linear-gradient(135deg, var(--text-primary) 30%, var(--text-secondary));
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -242,9 +244,20 @@ section {
 }
 
 @keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
 }
 
 .hero h1 {
@@ -259,6 +272,7 @@ section {
 .gradient-text {
   background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -460,6 +474,7 @@ section {
   margin-bottom: 12px;
   background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -759,10 +774,21 @@ footer {
 }
 
 /* Sequencing Delays */
-.reveal-delay-100 { transition-delay: 100ms; }
-.reveal-delay-200 { transition-delay: 200ms; }
-.reveal-delay-300 { transition-delay: 300ms; }
-.reveal-delay-400 { transition-delay: 400ms; }
+.reveal-delay-100 {
+  transition-delay: 100ms;
+}
+
+.reveal-delay-200 {
+  transition-delay: 200ms;
+}
+
+.reveal-delay-300 {
+  transition-delay: 300ms;
+}
+
+.reveal-delay-400 {
+  transition-delay: 400ms;
+}
 
 /* Responsive Media Queries */
 @media (max-width: 992px) {
@@ -771,29 +797,30 @@ footer {
     text-align: center;
     gap: 20px;
   }
-  
+
   .hero-content {
     align-items: center;
   }
-  
+
   .hero h1 {
     font-size: 52px;
   }
-  
+
   .hero-actions {
     justify-content: center;
   }
-  
+
   .hero-canvas-container {
     height: 380px;
-    grid-row: 1; /* canvas on top in mobile/tablet stack */
+    grid-row: 1;
+    /* canvas on top in mobile/tablet stack */
   }
-  
+
   .about-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  
+
   .contact-container {
     grid-template-columns: 1fr;
     gap: 50px;
@@ -804,15 +831,15 @@ footer {
   header {
     padding: 20px 24px;
   }
-  
+
   header.scrolled {
     padding: 15px 24px;
   }
-  
+
   .nav-toggle {
     display: flex;
   }
-  
+
   .nav-links {
     position: fixed;
     top: 0;
@@ -831,28 +858,28 @@ footer {
     transition: var(--transition-smooth);
     z-index: 1001;
   }
-  
+
   .nav-links.active {
     right: 0;
   }
-  
+
   .section-title {
     font-size: 32px;
     margin-bottom: 40px;
   }
-  
+
   .hero h1 {
     font-size: 40px;
   }
-  
+
   .hero h3 {
     font-size: 20px;
   }
-  
+
   .hero p {
     font-size: 16px;
   }
-  
+
   .projects-grid {
     grid-template-columns: 1fr;
   }
@@ -862,17 +889,18 @@ footer {
   .hero h1 {
     font-size: 34px;
   }
-  
+
   .hero-actions {
     flex-direction: column;
     width: 100%;
   }
-  
-  .btn-primary, .btn-secondary {
+
+  .btn-primary,
+  .btn-secondary {
     width: 100%;
     justify-content: center;
   }
-  
+
   .about-info-grid {
     grid-template-columns: 1fr;
   }

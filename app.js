@@ -47,7 +47,7 @@ function initThreeJS() {
   if (!canvas) return;
 
   const parent = canvas.parentElement;
-  
+
   // Create Scene
   const scene = new THREE.Scene();
 
@@ -65,7 +65,7 @@ function initThreeJS() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   // Create Double-layered Particle Torus Knot
-  
+
   // Layer 1 - Cyan particles
   const geom1 = new THREE.TorusKnotGeometry(2.2, 0.65, 180, 16);
   const count1 = geom1.attributes.position.count;
@@ -78,7 +78,7 @@ function initThreeJS() {
     colors1[i * 3 + 2] = 0.97;             // B
   }
   geom1.setAttribute('color', new THREE.BufferAttribute(colors1, 3));
-  
+
   const mat1 = new THREE.PointsMaterial({
     size: 0.05,
     vertexColors: true,
@@ -101,7 +101,7 @@ function initThreeJS() {
     colors2[i * 3 + 2] = 0.98 - pct * 0.1; // B
   }
   geom2.setAttribute('color', new THREE.BufferAttribute(colors2, 3));
-  
+
   const mat2 = new THREE.PointsMaterial({
     size: 0.04,
     vertexColors: true,
@@ -124,7 +124,7 @@ function initThreeJS() {
   let mouseY = 0;
   let targetX = 0;
   let targetY = 0;
-  
+
   const windowHalfX = window.innerWidth / 2;
   const windowHalfY = window.innerHeight / 2;
 
@@ -231,7 +231,7 @@ function initTilt() {
       // Restore smooth ease-back transitions on leave
       card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      
+
       const shine = card.querySelector('.card-shine');
       if (shine) {
         shine.style.background = 'transparent';
@@ -245,7 +245,7 @@ function initTilt() {
  */
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
-  
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -307,7 +307,7 @@ function initNavigation() {
 
   // Smooth scroll offset adjustment for sticky navbar
   navItems.forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
+    anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (targetId.startsWith('#')) {
         e.preventDefault();
@@ -336,19 +336,19 @@ function initContactForm() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    
+
     // Simulate successful submit state
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
-    
+
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-    
+
     setTimeout(() => {
       submitBtn.classList.add('success');
       submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
       form.reset();
-      
+
       // Restore back after brief delay
       setTimeout(() => {
         submitBtn.disabled = false;
